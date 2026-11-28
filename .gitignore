@@ -1,0 +1,6 @@
+local.env
+db.sqlite3
+audio_cache/
+recordings/
+__pycache__/
+*.json

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR кодууд – ЗамХоолой</title>
+<style>
+  :root { --green: #0d4a2b; --gold: #e2b23a; --line: #d6e2d8; --muted: #55695d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans", Arial, sans-serif; color: #0e3320; background: #f2f6f1; }
+
+  /* Toolbar: only visible on screen, never printed */
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 14px 24px;
+             display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .toolbar label { font-weight: 700; }
+  .toolbar input { font: inherit; padding: 8px 12px; border: 2px solid var(--line); border-radius: 8px; min-width: 280px; }
+  button { font: inherit; font-weight: 700; padding: 9px 18px; border: 0; border-radius: 999px; cursor: pointer;
+           background: linear-gradient(135deg, #f8dc8c, #d9a52b); color: #2e2200; }
+  .warn { background: #fff6d6; border-left: 4px solid var(--gold); margin: 16px 24px 0; padding: 12px 16px; border-radius: 6px; }
+  .empty { margin: 24px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding: 24px; }
+  .card { background: #fff; border: 3px solid var(--green); border-radius: 18px; padding: 20px; text-align: center;
+          break-inside: avoid; }
+  .brand { font-weight: 700; color: var(--green); letter-spacing: .02em; }
+  .qr svg { width: 100%; height: auto; display: block; margin: 12px 0; }
+  h2 { margin: 0; font-size: 1.3rem; }
+  .where { margin: 4px 0 10px; color: var(--muted); }
+  .how { margin: 0; padding-top: 10px; border-top: 2px solid var(--gold); font-size: .95rem; }
+  .staff { margin-top: 12px; font-size: .75rem; color: var(--muted); word-break: break-all; text-align: left; }
+
+  @media print {
+    @page { margin: 12mm; }
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .grid { grid-template-columns: repeat(2, 1fr); padding: 0; gap: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<form class="toolbar no-print" method="get">
+  <label for="base">Вэбсайтын хаяг:</label>
+  <input id="base" name="base" value="{{ base }}" placeholder="http://192.168.1.5:8000">
+  <button type="submit">Шинэчлэх</button>
+  <button type="button" onclick="window.print()">Хэвлэх</button>
+</form>
+
+{% if only_this_computer %}
+<div class="warn no-print">
+  Энэ хаяг (<strong>{{ base }}</strong>) зөвхөн таны компьютер дээр ажиллана, утсаар уншуулахад нээгдэхгүй.
+  Утсаараа туршихын тулд дээрх талбарт компьютерийнхээ IP хаягийг оруулна уу, жишээ нь <strong>http://192.168.1.5:8000</strong>.
+</div>
+{% endif %}
+
+{% if cards %}
+<main class="grid">
+  {% for card in cards %}
+  <article class="card">
+    <div class="brand">ЗамХоолой</div>
+    <div class="qr">{{ card.svg|safe }}</div>
+    <h2>{{ card.node.name }}</h2>
+    <p class="where">{{ card.floor_text }} · {{ card.node.building.name }}</p>
+    <p class="how">Утсаараа уншуулж, очих газраа сонгоно уу</p>
+    <div class="staff no-print">
+      {{ card.link }}<br>
+      {% if card.facing_text %}Уншуулагч харах чиглэл: {{ card.facing_text }}{% else %}Чиглэл тохируулаагүй{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</main>
+{% else %}
+<p class="empty">QR код бүхий цэг олдсонгүй. Админ хэсэгт цэгийн “QR code” талбарыг бөглөнө үү.</p>
+{% endif %}
+
+</body>
+</html>
