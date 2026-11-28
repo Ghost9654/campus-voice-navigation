@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ЗамХоолой backend (Django + SQLite)
 
 Stores the university map as a graph, finds routes, and turns them into spoken steps.
@@ -149,3 +150,6 @@ Every spot a person can stand at is a **Node** with x/y coordinates in meters
 two edges, so you never write left/right by hand. Put a QR code's text in a node's
 `qr_code` field to make it a checkpoint, and set `facing` (0 = north, 90 = east) so the
 first instruction knows which way the person is looking.
+=======
+# campus-voice-navigation
+>>>>>>> 6a96ba731e9ae6531b47f86387974f242ec7b118
